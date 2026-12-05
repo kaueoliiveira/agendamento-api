@@ -26,7 +26,7 @@ public class AuthController {
         //verifica se o email e senha esta certo. (se errado lança um exception e se certo continua)
         authenticationManager.authenticate(autenticacao);
         //gera o token se estiver certo.
-        String token = jwtService.gerarToken(dados.getEmail());
+        String token = jwtService.gerarToken(dados.getEmail(), "PROFISSIONAL");
         //retorna o token para quem fez o login
         return ResponseEntity.ok(token);
     }

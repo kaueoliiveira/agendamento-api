@@ -33,8 +33,9 @@ public class JwtService {
 //.signWith(getChave()) - assina com a chave secreta
 //.compact() - gera a String final do token
 
-    public String gerarToken(String email){
-        return Jwts.builder().subject(email).issuedAt(new Date())
+    public String gerarToken(String email,String tipo){
+        return Jwts.builder()
+                .claim("tipo",tipo).subject(email).issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getChave()).compact();
     }
@@ -49,6 +50,13 @@ public class JwtService {
     public String extrairEmail(String token){
         return Jwts.parser().verifyWith(getChave())
                 .build().parseSignedClaims(token).getPayload().getSubject();
+    }
+
+//get("tipo") recebe o tipo de perfil armazenado no token como cliente ou profissional
+
+    public String extrairTipo(String token){
+        return Jwts.parser().verifyWith(getChave())
+                .build().parseSignedClaims(token).getPayload().get("tipo", String.class);
     }
 
 //         ---tokenValido---
