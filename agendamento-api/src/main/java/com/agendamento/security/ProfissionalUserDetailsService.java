@@ -18,7 +18,7 @@ public class ProfissionalUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String email)throws UsernameNotFoundException{
         return profissionalRepository.findByEmail(email).map(profissional -> User.builder()
-                .username(profissional.getEmail()).password(profissional.getSenha()).build())
+                .username(profissional.getEmail()).password(profissional.getSenha()).roles("PROFISSIONAL").build())
                 .orElseThrow(() -> new UsernameNotFoundException("Profissional não Encontrado"));
     }
 }

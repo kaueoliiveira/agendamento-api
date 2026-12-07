@@ -1,12 +1,16 @@
 package com.agendamento.security;
 
+import com.agendamento.entity.Cliente;
+import com.agendamento.repository.ClienteRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -17,10 +21,12 @@ import java.io.IOException;
 public class JwtFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final ProfissionalUserDetailsService userDetailsService;
+    private final ClienteRepository clienteRepository;
 
-    public JwtFilter(JwtService jwtService, ProfissionalUserDetailsService userDetailsService){
+    public JwtFilter(JwtService jwtService, ProfissionalUserDetailsService userDetailsService,ClienteRepository clienteRepository){
         this.jwtService = jwtService;
         this.userDetailsService = userDetailsService;
+        this.clienteRepository = clienteRepository;
     }
 
     @Override
@@ -38,9 +44,12 @@ public class JwtFilter extends OncePerRequestFilter {
         String token = authHeader.substring(7);
         if(jwtService.tokenValido(token)){
             String email = jwtService.extrairEmail(token);
-            //userDetailsService.loadUserByUsername(email)
-//Busca o profissional no banco pelo email que veio do token — confirma que ele ainda existe.
-            UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+            String tipo = jwtService.extrairTipo(token);
+            UserDetails userDetails;
+            if ("CLIENTE".equals(tipo)){
+                userDetails = clienteRepository.findByEmail(email).map(cliente -> User.builder().username(cliente.getEmail())
+                                .password(cliente.getSenha()).roles("CLIENTE").build()).orElseThrow(() -> new UsernameNotFoundException("Usuario não encontrado"));}
+            else {userDetails = userDetailsService.loadUserByUsername(email);}
 /*
 userDetails - quem é o usuário
 null - credenciais (senha) - não precisa pois o token já provou a identidade

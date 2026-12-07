@@ -34,10 +34,15 @@ public class SecurityConfig {
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 //.authorizeHttpRequests(auth -> auth...) : Define as regras de acesso
-                .authorizeHttpRequests(auth -> auth.
+                .authorizeHttpRequests(auth -> auth
                 //.requestMatchers("/auth/login", "/profissionais").permitAll() :  rotas  públicas
                 //.anyRequest().authenticated() : as outras precisam de token
-                        requestMatchers(HttpMethod.POST,"/auth/login","/profissionais","/clientes","/auth/cliente/login").permitAll().anyRequest().authenticated())
+                        .requestMatchers(HttpMethod.POST,"/auth/login",
+                        "/profissionais","/clientes","/auth/cliente/login").permitAll()
+                        .requestMatchers("/profissionais/**","/servicos/**").hasRole("PROFISSIONAL")
+                        .requestMatchers("/clientes/**").hasRole("CLIENTE")
+
+                        .anyRequest().authenticated())
                 /*.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class): Adiciona o JwtFilter antes do
                 filtro padrão do Spring e garante que o token seja validado antes de qualquer coisa. */
                         .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class).build();
