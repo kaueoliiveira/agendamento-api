@@ -1,6 +1,9 @@
 package com.agendamento.entity;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "clientes")
 public class Cliente {
@@ -15,6 +18,8 @@ public class Cliente {
     private String senha;
     @Column(name = "telefone")
     private String telefone;
+    @Column(name = "excluido_em")
+    private LocalDateTime excluidoEm;
 
 //Getters e Setters
 
@@ -41,6 +46,14 @@ public class Cliente {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public LocalDateTime getExcluidoEm() {
+        return excluidoEm;
+    }
+
+    public void setExcluidoEm(LocalDateTime excluidoEm) {
+        this.excluidoEm = excluidoEm;
     }
 
     public String getSenha() {

@@ -8,7 +8,9 @@ import com.agendamento.repository.ClienteRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class ClienteService {
@@ -37,11 +39,19 @@ public class ClienteService {
         return clienteRepository.findByEmail(email).map(cliente -> new ClienteResponseDTO(cliente));
     }
     public boolean excluir(Integer id){
-        if(!clienteRepository.existsById(id)){
+        Optional<Cliente> cliente = clienteRepository.findById(id);
+        if (cliente.isEmpty()){
             return false;
         }
-        clienteRepository.deleteById(id);
+        Cliente clienteExistente = cliente.get();
+        clienteExistente.setNome("Cliente excluido");
+        clienteExistente.setEmail("excluido-"+ id +"@removido.invalid");
+        clienteExistente.setTelefone("");
+        clienteExistente.setSenha(passwordEncoder.encode(UUID.randomUUID().toString()));
+        clienteExistente.setExcluidoEm(LocalDateTime.now());
+        clienteRepository.save(clienteExistente);
         return true;
+
     }
     public Optional<ClienteResponseDTO> atualizar(ClienteRequestDTO dados,Integer id){
         Optional<Cliente> cliente = clienteRepository.findById(id);
