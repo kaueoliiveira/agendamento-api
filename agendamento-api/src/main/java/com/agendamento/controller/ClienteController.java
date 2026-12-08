@@ -1,5 +1,6 @@
 package com.agendamento.controller;
 
+import com.agendamento.dto.ClienteAtualizacaoDTO;
 import com.agendamento.dto.ClienteRequestDTO;
 import com.agendamento.dto.ClienteResponseDTO;
 import com.agendamento.service.ClienteService;
@@ -46,4 +47,11 @@ public class ClienteController {
         return ResponseEntity.notFound().build();
     }
 
+    @PutMapping("/me")
+    public ResponseEntity<ClienteResponseDTO> atualizar(@Valid @RequestBody ClienteAtualizacaoDTO dados){
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        Optional<ClienteResponseDTO> cliente = clienteService.buscarPorEmail(email);
+        if(cliente.isEmpty()){return ResponseEntity.notFound().build();}
+        return clienteService.atualizar(dados,cliente.get().getId()).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
 }

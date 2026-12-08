@@ -1,5 +1,6 @@
 package com.agendamento.service;
 
+import com.agendamento.dto.ClienteAtualizacaoDTO;
 import com.agendamento.dto.ClienteRequestDTO;
 import com.agendamento.dto.ClienteResponseDTO;
 import com.agendamento.entity.Cliente;
@@ -53,7 +54,7 @@ public class ClienteService {
         return true;
 
     }
-    public Optional<ClienteResponseDTO> atualizar(ClienteRequestDTO dados,Integer id){
+    public Optional<ClienteResponseDTO> atualizar(ClienteAtualizacaoDTO dados, Integer id){
         Optional<Cliente> cliente = clienteRepository.findById(id);
         if(cliente.isEmpty()){
             return Optional.empty();
