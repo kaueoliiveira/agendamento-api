@@ -42,28 +42,31 @@ public class JwtFilter extends OncePerRequestFilter {
 //jwtService.tokenValido(token) → verifica se o token é válido e não expirou
 //jwtService.extrairEmail(token) → pega o email de dentro do token
         String token = authHeader.substring(7);
-        if(jwtService.tokenValido(token)){
+        if(jwtService.tokenValido(token)) {
             String email = jwtService.extrairEmail(token);
             String tipo = jwtService.extrairTipo(token);
-            UserDetails userDetails;
-            if ("CLIENTE".equals(tipo)){
-                userDetails = clienteRepository.findByEmail(email).map(cliente -> User.builder().username(cliente.getEmail())
-                                .password(cliente.getSenha()).roles("CLIENTE").build()).orElseThrow(() -> new UsernameNotFoundException("Usuario não encontrado"));}
-            else {userDetails = userDetailsService.loadUserByUsername(email);}
+            try {
+                UserDetails userDetails;
+                if ("CLIENTE".equals(tipo)) {
+                    userDetails = clienteRepository.findByEmail(email).map(cliente -> User.builder().username(cliente.getEmail())
+                            .password(cliente.getSenha()).roles("CLIENTE").build()).orElseThrow(() -> new UsernameNotFoundException("Usuario não encontrado"));
+                } else {
+                    userDetails = userDetailsService.loadUserByUsername(email);
+                }
 /*
 userDetails - quem é o usuário
 null - credenciais (senha) - não precisa pois o token já provou a identidade
 userDetails.getAuthorities() - permissões do usuário*/
-            UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
-                    userDetails, null, userDetails.getAuthorities());
+                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+                        userDetails, null, userDetails.getAuthorities());
 
 //Adiciona detalhes da requisição (como ip)
-            authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 //Autentica o usuario para o Spring
-            SecurityContextHolder.getContext().setAuthentication(authentication);
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }catch (UsernameNotFoundException e){}
         }
         filterChain.doFilter(request, response);
-
     }
 
 }
