@@ -3,6 +3,7 @@ package com.agendamento.service;
 import com.agendamento.dto.ClienteAtualizacaoDTO;
 import com.agendamento.dto.ClienteRequestDTO;
 import com.agendamento.dto.ClienteResponseDTO;
+import com.agendamento.dto.TrocaSenhaDTO;
 import com.agendamento.entity.Cliente;
 import com.agendamento.exception.EmailJaCadastradoException;
 import com.agendamento.repository.ClienteRepository;
@@ -71,5 +72,19 @@ public class ClienteService {
         Cliente salvo = clienteRepository.save(clienteExistente);
         return Optional.of(new ClienteResponseDTO(salvo));
 
+    }
+
+    public boolean trocarSenha(TrocaSenhaDTO dados,Integer id){
+        Optional<Cliente> clientePorID = clienteRepository.findById(id);
+        if (clientePorID.isEmpty()){
+            return false;
+        }
+        Cliente cliente = clientePorID.get();
+        if (!passwordEncoder.matches(dados.getSenhaAtual(), cliente.getSenha())){
+            return false;
+        }
+        cliente.setSenha(passwordEncoder.encode(dados.getSenhaNova()));
+        clienteRepository.save(cliente);
+        return true;
     }
 }

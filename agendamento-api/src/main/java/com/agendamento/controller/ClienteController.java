@@ -3,11 +3,13 @@ package com.agendamento.controller;
 import com.agendamento.dto.ClienteAtualizacaoDTO;
 import com.agendamento.dto.ClienteRequestDTO;
 import com.agendamento.dto.ClienteResponseDTO;
+import com.agendamento.dto.TrocaSenhaDTO;
 import com.agendamento.service.ClienteService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.Optional;
 
 @RestController
@@ -53,5 +55,18 @@ public class ClienteController {
         Optional<ClienteResponseDTO> cliente = clienteService.buscarPorEmail(email);
         if(cliente.isEmpty()){return ResponseEntity.notFound().build();}
         return clienteService.atualizar(dados,cliente.get().getId()).map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+    @PutMapping("/me/senha")
+    public ResponseEntity<String> trocarSenha(@Valid @RequestBody TrocaSenhaDTO senhas){
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        Optional<ClienteResponseDTO> cliente = clienteService.buscarPorEmail(email);
+        if(cliente.isEmpty()){
+            return ResponseEntity.notFound().build();
+        }
+        boolean AttSenha = clienteService.trocarSenha(senhas,cliente.get().getId());
+        if (!AttSenha){
+            return ResponseEntity.badRequest().body("Senha atual incorreta!");
+        }
+        return ResponseEntity.ok().build();
     }
 }
