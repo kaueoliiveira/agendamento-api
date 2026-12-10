@@ -2,6 +2,7 @@ package com.agendamento.service;
 
 import com.agendamento.dto.ProfissionalRequestDTO;
 import com.agendamento.dto.ProfissionalResponseDTO;
+import com.agendamento.dto.TrocaSenhaDTO;
 import com.agendamento.entity.Profissional;
 import com.agendamento.exception.CpfJaCadastradoException;
 import com.agendamento.exception.EmailJaCadastradoException;
@@ -78,6 +79,14 @@ public class ProfissionalService {
         return profissionalRepository.findByEmail(email)
                 .map(profissional -> new ProfissionalResponseDTO(profissional));
     }
+    public boolean trocarSenha(TrocaSenhaDTO dados,Integer id){
+        Optional<Profissional> profissional = profissionalRepository.findById(id);
+        if (profissional.isEmpty()){return false;}
+        Profissional profExis = profissional.get();
+        if(!passwordEncoder.matches(dados.getSenhaAtual(),profExis.getSenha())){return false;}
+        profExis.setSenha(passwordEncoder.encode(dados.getSenhaNova()));
+        profissionalRepository.save(profExis);
+        return true;}
 
 
 }

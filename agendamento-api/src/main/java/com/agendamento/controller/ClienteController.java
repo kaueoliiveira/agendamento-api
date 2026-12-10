@@ -63,8 +63,8 @@ public class ClienteController {
         if(cliente.isEmpty()){
             return ResponseEntity.notFound().build();
         }
-        boolean AttSenha = clienteService.trocarSenha(senhas,cliente.get().getId());
-        if (!AttSenha){
+        boolean attSenha = clienteService.trocarSenha(senhas,cliente.get().getId());
+        if (!attSenha){
             return ResponseEntity.badRequest().body("Senha atual incorreta!");
         }
         return ResponseEntity.ok().build();
