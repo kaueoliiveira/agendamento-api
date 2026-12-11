@@ -13,6 +13,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import static org.hibernate.internal.util.PropertiesHelper.map;
+
 @Service
 public class ServicoService {
     private final ProfissionalRepository profissionalRepository;
@@ -28,7 +30,7 @@ public class ServicoService {
 
         }
         Servico servico = new Servico(null,
-                dados.getNome(), dados.getPreco(), dados.getDuracaoMinutos(), profissional.get());
+                dados.getNome(), dados.getPreco(), profissional.get());
         return new ServicoResponseDTO(servicoRepository.save(servico));
     }
     public List<ServicoResponseDTO> buscarPorProfissional(Integer id) {
@@ -39,8 +41,15 @@ public class ServicoService {
        return servicos.stream().map(servico -> new ServicoResponseDTO(servico)).collect(Collectors.toList());
 
     }
-    public Optional<ServicoResponseDTO> buscarPorId(Integer id) {
-        return servicoRepository.findById(id).map(servico -> new ServicoResponseDTO(servico));
+    public Optional<ServicoResponseDTO> buscarPorId(Integer id,Integer profissionalID) {
+
+        Optional<Servico> servico =  servicoRepository.findById(id);
+        if(servico.isEmpty()){return Optional.empty();}
+        if(!servico.get().getProfissional().getId().equals(profissionalID)){
+            return Optional.empty();
+        }
+        Optional<ServicoResponseDTO> servico1 = servico.map(s -> new ServicoResponseDTO(s));
+        return servico1;
     }
     public boolean excluir(Integer id,Integer profissionalId) {
         Optional<Servico> servico = servicoRepository.findById(id);
@@ -64,7 +73,6 @@ public class ServicoService {
         }
         servicoAtualizado.setNome(dados.getNome());
         servicoAtualizado.setPreco(dados.getPreco());
-        servicoAtualizado.setDuracaoMinutos(dados.getDuracaoMinutos());
         Servico salvo = servicoRepository.save(servicoAtualizado);
         return Optional.of(new ServicoResponseDTO(salvo));
     }

@@ -14,9 +14,6 @@ public class ServicoRequestDTO {
     @NotNull
     @Positive
     private BigDecimal preco;
-    @NotNull
-    @Positive
-    private Integer duracaoMinutos;
 
 //Getters e Setters
 
@@ -37,11 +34,4 @@ public class ServicoRequestDTO {
         this.preco = preco;
     }
 
-    public Integer getDuracaoMinutos() {
-        return duracaoMinutos;
-    }
-
-    public void setDuracaoMinutos(Integer duracaoMinutos) {
-        this.duracaoMinutos = duracaoMinutos;
-    }
 }

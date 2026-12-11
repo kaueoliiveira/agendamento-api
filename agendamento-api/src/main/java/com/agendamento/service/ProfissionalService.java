@@ -1,5 +1,6 @@
 package com.agendamento.service;
 
+import com.agendamento.dto.ProfissionalAtualizacaoDTO;
 import com.agendamento.dto.ProfissionalRequestDTO;
 import com.agendamento.dto.ProfissionalResponseDTO;
 import com.agendamento.dto.TrocaSenhaDTO;
@@ -52,7 +53,7 @@ public class ProfissionalService {
         profissionalRepository.deleteById(id);
         return true;
     }
-    public Optional<ProfissionalResponseDTO> atualizar(Integer id,ProfissionalRequestDTO dados) {
+    public Optional<ProfissionalResponseDTO> atualizar(Integer id, ProfissionalAtualizacaoDTO dados) {
         Optional<Profissional> profissionalOptional = profissionalRepository.findById(id);
         if (profissionalOptional.isEmpty()) {
             return Optional.empty();
@@ -67,8 +68,10 @@ public class ProfissionalService {
         if (profissionalComCpf.isPresent() &&  !profissionalComCpf.get().getId().equals(id)) {
             throw new CpfJaCadastradoException("Já existe um profissional cadastrado com este CPF");
         }
-
         Profissional profissional = profissionalOptional.get();
+        if(dados.getDuracaoAtendimento() != null){
+            profissional.setDuracaoAtendimento(dados.getDuracaoAtendimento());
+        }
         profissional.setNome(dados.getNome());
         profissional.setCpf(dados.getCpf());
         profissional.setEmail(dados.getEmail());

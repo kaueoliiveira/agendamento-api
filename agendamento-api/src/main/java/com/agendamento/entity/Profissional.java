@@ -19,6 +19,8 @@ public class Profissional {
     private String senha;
     @Column(name = "cpf")
     private String cpf;
+    @Column(name = "duracao_atendimento")
+    private Integer duracaoAtendimento;
 
 //Getters e Setters
 
@@ -63,6 +65,13 @@ public class Profissional {
         this.cpf = cpf;
     }
 
+    public Integer getDuracaoAtendimento() {
+        return duracaoAtendimento;
+    }
+
+    public void setDuracaoAtendimento(Integer duracaoAtendimento) {
+        this.duracaoAtendimento = duracaoAtendimento;
+    }
 //Construtor
 
 

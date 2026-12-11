@@ -9,9 +9,14 @@ public class ProfissionalResponseDTO {
     private String nome;
     private String email;
     private String cpf;
+    private Integer duracaoAtendimento;
 
 //Getters e Setters
 
+
+    public Integer getDuracaoAtendimento() {return duracaoAtendimento;}
+
+    public void setDuracaoAtendimento(Integer duracaoAtendimento) {this.duracaoAtendimento = duracaoAtendimento;}
 
     public Integer getId() {
         return id;
@@ -52,6 +57,7 @@ public class ProfissionalResponseDTO {
         this.nome = profissional.getNome();
         this.email = profissional.getEmail();
         this.cpf = profissional.getCpf();
+        this.duracaoAtendimento = profissional.getDuracaoAtendimento();
     }
 
 

@@ -11,7 +11,7 @@ public class ServicoResponseDTO {
     private Integer id;
     private String nome;
     private BigDecimal preco;
-    private Integer duracaoMinutos;
+
 
 //Getters e Setters
 
@@ -40,17 +40,8 @@ public class ServicoResponseDTO {
         this.preco = preco;
     }
 
-    public Integer getDuracaoMinutos() {
-        return duracaoMinutos;
-    }
-
-    public void setDuracaoMinutos(Integer duracaoMinutos) {
-        this.duracaoMinutos = duracaoMinutos;
-    }
-
     public ServicoResponseDTO(Servico servico) {
         this.id = servico.getId();
-        this.duracaoMinutos = servico.getDuracaoMinutos();
         this.preco = servico.getPreco();
         this.nome = servico.getNome();
     }

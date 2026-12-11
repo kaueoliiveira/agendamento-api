@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -35,7 +36,8 @@ public class ServicoController {
     }
     @GetMapping("/{id}")
     public ResponseEntity<ServicoResponseDTO> buscarServicoPorId(@PathVariable Integer id){
-        return servicoService.buscarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+        Integer profissionalID = getProfissionalAutenticado();
+        return servicoService.buscarPorId(id,profissionalID).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
     @PutMapping("/{id}")
     public ResponseEntity<ServicoResponseDTO> atualizar(@PathVariable Integer id, @RequestBody @Valid ServicoRequestDTO dados){

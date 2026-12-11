@@ -1,5 +1,6 @@
 package com.agendamento.controller;
 
+import com.agendamento.dto.ProfissionalAtualizacaoDTO;
 import com.agendamento.dto.ProfissionalRequestDTO;
 import com.agendamento.dto.ProfissionalResponseDTO;
 import com.agendamento.dto.TrocaSenhaDTO;
@@ -48,7 +49,7 @@ public class ProfissionalController {
             return ResponseEntity.notFound().build();}
     }
     @PutMapping("/me")
-    public ResponseEntity<ProfissionalResponseDTO> atualizar(@Valid @RequestBody ProfissionalRequestDTO dados) {
+    public ResponseEntity<ProfissionalResponseDTO> atualizar(@Valid @RequestBody ProfissionalAtualizacaoDTO dados) {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         Optional<ProfissionalResponseDTO> profissional = profissionalService.buscarPorEmail(email);
         if (profissional.isEmpty()) {

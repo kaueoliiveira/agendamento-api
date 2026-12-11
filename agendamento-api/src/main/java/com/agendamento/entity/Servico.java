@@ -16,8 +16,6 @@ public class Servico {
     private String nome;
     @Column(name = "preco")
     private BigDecimal preco;
-    @Column(name = "duracao_minutos")
-    private Integer duracaoMinutos;
     @ManyToOne
     @JoinColumn(name = "profissional_id")
     private Profissional profissional;
@@ -41,14 +39,6 @@ public class Servico {
         this.profissional = profissional;
     }
 
-    public Integer getDuracaoMinutos() {
-        return duracaoMinutos;
-    }
-
-    public void setDuracaoMinutos(Integer duracaoMinutos) {
-        this.duracaoMinutos = duracaoMinutos;
-    }
-
     public BigDecimal getPreco() {
         return preco;
     }
@@ -68,11 +58,10 @@ public class Servico {
 //Contrutor
 
 
-    public Servico(Integer id, String nome, BigDecimal preco, Integer duracaoMinutos, Profissional profissional) {
+    public Servico(Integer id, String nome, BigDecimal preco, Profissional profissional) {
         this.id = id;
         this.nome = nome;
         this.preco = preco;
-        this.duracaoMinutos = duracaoMinutos;
         this.profissional = profissional;
     }
 
