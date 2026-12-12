@@ -31,5 +31,10 @@ public class GlobalExceptionHandler {
         var erros = exception.getMessage();
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erros);
     }
+    @ExceptionHandler(HorarioInvalidoException.class)
+    public ResponseEntity<String> tratarErroHorarioInvalidoException(HorarioInvalidoException exception){
+        var erros = exception.getMessage();
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erros);
+    }
 }
 
